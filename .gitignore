@@ -1,0 +1,44 @@
+node_modules
+.idea
+
+# dependencies
+node_modules/
+
+# build files
+dist/
+build/
+
+# environment variables
+.env
+
+# logs
+logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# vscode
+.vscode/
+
+# TypeScript
+*.tsbuildinfo
+
+# coverage
+coverage/
+
+# uploads
+uploads/
+
+# temporary files
+tmp/
+temp/
+
+# package lock optional
+# package-lock.json
+
+# yarn
+yarn-error.log
+yarn-debug.log
