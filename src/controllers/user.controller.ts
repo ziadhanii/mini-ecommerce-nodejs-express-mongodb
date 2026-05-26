@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import { login, register } from '../services/user.service';
+import { sendError, sendSuccess } from '../utils/api-response';
 
 export const registerUser = async (req: Request, res: Response) => {
   const { firstName, lastName, email, password } = req.body;
@@ -11,7 +12,11 @@ export const registerUser = async (req: Request, res: Response) => {
     password,
   });
 
-  res.status(statusCode).send(data);
+  if (typeof data === 'object' && data !== null && 'message' in data) {
+    return sendError(res, statusCode, data.message);
+  }
+
+  return sendSuccess(res, statusCode, 'User registered successfully', data);
 };
 
 export const loginUser = async (req: Request, res: Response) => {
@@ -22,5 +27,9 @@ export const loginUser = async (req: Request, res: Response) => {
     password,
   });
 
-  res.status(statusCode).send(data);
+  if (typeof data === 'object' && data !== null && 'message' in data) {
+    return sendError(res, statusCode, data.message);
+  }
+
+  return sendSuccess(res, statusCode, 'Login successful', data);
 };

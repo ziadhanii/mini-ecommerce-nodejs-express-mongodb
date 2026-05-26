@@ -2,7 +2,9 @@ import express from 'express';
 import mongoose from 'mongoose';
 import userRoute from './routes/user.route';
 import productRoute from './routes/product.route';
+import cartRoute from './routes/cart.route';
 import { seedInitialProducts } from './services/product.service';
+import { sendSuccess } from './utils/api-response';
 
 const app = express();
 
@@ -21,11 +23,12 @@ mongoose
 
 app.use('/user', userRoute);
 app.use('/products', productRoute);
+app.use('/cart', cartRoute);
 
 seedInitialProducts();
 
 app.get('/', (req, res) => {
-  res.send('Hello World!');
+  return sendSuccess(res, 200, 'Service is running');
 });
 
 app.listen(port, () => {

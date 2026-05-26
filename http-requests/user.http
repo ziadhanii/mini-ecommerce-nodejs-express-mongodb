@@ -1,0 +1,20 @@
+### Register user
+POST http://localhost:3000/user/register
+Content-Type: application/json
+
+{
+  "firstName": "Ziad",
+  "lastName": "Hany",
+  "email": "ziadhani64@gmail.com",
+  "password": "Zoz332003##"
+}
+
+
+### Login user
+POST http://localhost:3000/user/login
+Content-Type: application/json
+
+{
+  "email": "ziadhani64@gmail.com",
+  "password": "Zoz332003##"
+}

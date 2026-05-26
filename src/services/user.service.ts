@@ -2,6 +2,8 @@ import userModel from '../models/user.model';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 
+const JWT_SECRET = 'olssfsfldsfdsfdsflsd,fpsdf;.fdsf,;f';
+
 interface registerRequest {
   firstName: string;
   lastName: string;
@@ -47,7 +49,8 @@ export const register = async ({
 };
 
 export const login = async ({ email, password }: loginRequest) => {
-  const findUser = await userModel.findOne({ email });
+  // include password field explicitly because schema sets `select: false`
+  const findUser = await userModel.findOne({ email }).select('+password');
 
   if (!findUser) {
     return { data: { message: 'User not found' }, statusCode: 404 };
@@ -70,7 +73,7 @@ export const login = async ({ email, password }: loginRequest) => {
 };
 
 const generateJwt = (data: any) => {
-  return jwt.sign(data, 'olssfsfldsfdsfdsflsd,fpsdf;.fdsf,;f', {
+  return jwt.sign(data, JWT_SECRET, {
     expiresIn: '24h',
   });
 };

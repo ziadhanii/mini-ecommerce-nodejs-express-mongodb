@@ -1,0 +1,3 @@
+### Get current user's cart (requires JWT)
+GET http://localhost:3000/cart/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InppYWRoYW5pNjRAZ21haWwuY29tIiwiZmlyc3ROYW1lIjoiWmlhZCIsImxhc3ROYW1lIjoiSGFueSIsImlhdCI6MTc3OTgyMzc2NiwiZXhwIjoxNzc5OTEwMTY2fQ.q6CeE05gnN2gh_XKiBQKzJEslt0HwqiivNvFKnp24yM
