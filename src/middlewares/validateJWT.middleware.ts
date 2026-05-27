@@ -1,9 +1,10 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
+
 import userModel from '../models/user.model';
 import { sendError } from '../utils/api-response';
-
-const JWT_SECRET = 'olssfsfldsfdsfdsflsd,fpsdf;.fdsf,;f';
+import { JWT_SECRET } from '../config/auth.config';
+import { AppError } from '../utils/app-error';
 
 export interface ExtendRequest extends Request {
   user?: any;
@@ -43,6 +44,6 @@ export const validateJWT = async (
 
     next();
   } catch (error) {
-    return sendError(res, 401, 'Invalid token');
+    return next(new AppError(401, 'Invalid token'));
   }
 };

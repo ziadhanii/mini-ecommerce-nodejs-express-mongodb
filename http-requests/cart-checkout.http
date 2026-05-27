@@ -1,0 +1,12 @@
+@baseUrl = http://localhost:3000
+@authToken = Bearer YOUR_JWT_TOKEN_HERE
+
+
+### Checkout cart
+POST {{baseUrl}}/cart/checkout
+Authorization: {{authToken}}
+Content-Type: application/json
+
+{
+  "address": "123 Main Street, Cairo"
+}

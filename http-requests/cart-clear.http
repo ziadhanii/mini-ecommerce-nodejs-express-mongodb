@@ -1,0 +1,7 @@
+@baseUrl = http://localhost:3000
+@authToken = Bearer YOUR_JWT_TOKEN_HERE
+
+
+### Clear cart
+DELETE {{baseUrl}}/cart/
+Authorization: {{authToken}}

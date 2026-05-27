@@ -1,8 +1,7 @@
 import userModel from '../models/user.model';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
-
-const JWT_SECRET = 'olssfsfldsfdsfdsflsd,fpsdf;.fdsf,;f';
+import { JWT_SECRET } from '../config/auth.config';
 
 interface registerRequest {
   firstName: string;
@@ -39,7 +38,7 @@ export const register = async ({
   await newUser.save();
 
   return {
-    data: generateJwt({
+    data: generateJWT({
       email,
       firstName,
       lastName,
@@ -63,7 +62,7 @@ export const login = async ({ email, password }: loginRequest) => {
   }
 
   return {
-    data: generateJwt({
+    data: generateJWT({
       email,
       firstName: findUser.firstName,
       lastName: findUser.lastName,
@@ -72,8 +71,6 @@ export const login = async ({ email, password }: loginRequest) => {
   };
 };
 
-const generateJwt = (data: any) => {
-  return jwt.sign(data, JWT_SECRET, {
-    expiresIn: '24h',
-  });
+const generateJWT = (data: any) => {
+  return jwt.sign(data, JWT_SECRET);
 };

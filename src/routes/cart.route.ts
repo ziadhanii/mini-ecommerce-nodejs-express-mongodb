@@ -1,9 +1,28 @@
 import express from 'express';
+
 import { validateJWT } from '../middlewares/validateJWT.middleware';
-import { getUserCart } from '../controllers/cart.controller';
+
+import {
+  getActiveCartForUserHandler,
+  addItemToCartHandler,
+  updateItemInCartHandler,
+  deleteItemFromCartHandler,
+  clearCartHandler,
+  checkoutHandler,
+} from '../controllers/cart.controller';
 
 const router = express.Router();
 
-router.get('/', validateJWT, getUserCart);
+router.get('/', validateJWT, getActiveCartForUserHandler);
+
+router.post('/items', validateJWT, addItemToCartHandler);
+
+router.put('/items/:productId', validateJWT, updateItemInCartHandler);
+
+router.delete('/items/:productId', validateJWT, deleteItemFromCartHandler);
+
+router.delete('/', validateJWT, clearCartHandler);
+
+router.post('/checkout', validateJWT, checkoutHandler);
 
 export default router;

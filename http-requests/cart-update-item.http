@@ -1,0 +1,12 @@
+@baseUrl = http://localhost:3000
+@authToken = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InppYWRoYW5pNjRAZ21haWwuY29tIiwiZmlyc3ROYW1lIjoiWmlhZCIsImxhc3ROYW1lIjoiSGFueSIsImlhdCI6MTc3OTkxNTc3M30.jG1ncTgvVLVAmMDeH3FhwSLQ-iD71jno8T9aRuOguag
+
+
+### Update cart item quantity
+PUT {{baseUrl}}/cart/items/6a14d8643cca629f36450132
+Authorization: {{authToken}}
+Content-Type: application/json
+
+{
+  "quantity": 2
+}

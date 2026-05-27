@@ -1,2 +1,5 @@
+@baseUrl = http://localhost:3000
+
+
 ### Root health
-GET http://localhost:3000/
+GET {{baseUrl}}/
