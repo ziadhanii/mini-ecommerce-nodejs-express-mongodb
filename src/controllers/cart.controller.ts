@@ -61,7 +61,9 @@ export const updateItemInCartHandler = async (
   const { quantity } = req.body;
 
   const { productId: rawProductId } = req.params;
-  const productId = Array.isArray(rawProductId) ? rawProductId[0] : rawProductId;
+  const productId = Array.isArray(rawProductId)
+    ? rawProductId[0]
+    : rawProductId;
 
   const response = await updateItemInCart({
     userId,
@@ -79,7 +81,9 @@ export const deleteItemFromCartHandler = async (
   const userId = req.user?._id;
 
   const { productId: rawProductId } = req.params;
-  const productId = Array.isArray(rawProductId) ? rawProductId[0] : rawProductId;
+  const productId = Array.isArray(rawProductId)
+    ? rawProductId[0]
+    : rawProductId;
 
   const response = await deleteItemInCart({
     userId,
