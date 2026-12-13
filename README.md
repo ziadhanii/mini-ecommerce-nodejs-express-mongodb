@@ -1,74 +1,84 @@
 # Mini E-Commerce API (Node.js + Express + MongoDB)
 
-A mini e-commerce REST API backend built with TypeScript, Express, and MongoDB (Mongoose), featuring user authentication, product catalog seeding, shopping cart management, and order checkout.
+A small store backend in TypeScript: user registration and login with JWT, a seeded product list, and one cart per user whose checkout creates an order and takes the stock out of the products.
 
-## Technologies Used
+## Stack
 
-- **Runtime & Language:** Node.js, TypeScript
-- **Web Framework:** Express 5
-- **Database & ODM:** MongoDB, Mongoose
-- **Authentication & Security:** JSON Web Tokens (`jsonwebtoken`), `bcrypt`
-- **Configuration & Dev Tooling:** `dotenv`, `nodemon`, `ts-node`
+- Node.js + TypeScript (run through `ts-node` / `nodemon`)
+- Express 5
+- MongoDB with Mongoose
+- `jsonwebtoken` for auth, `bcrypt` for password hashing
+- `dotenv` for configuration
 
-## Project Structure
+## Structure
 
 ```text
-├── http-requests/       # REST Client (.http) request examples
-├── src/
-│   ├── config/          # Environment & auth configuration
-│   ├── controllers/     # Express route handlers
-│   ├── middlewares/     # JWT validation, 404, and global error handler
-│   ├── models/          # Mongoose schemas (User, Product, Cart, Order)
-│   ├── routes/          # API route definitions
-│   ├── services/        # Business logic & initial product seeding
-│   ├── types/           # TypeScript request type extensions
-│   ├── utils/           # Response helpers & AppError class
-│   └── index.ts         # App bootstrap, DB connection, and server startup
-├── .env.example
-├── nodemon.json
-├── package.json
-└── tsconfig.json
+src/
+  index.ts               app setup, DB connection, product seeding, server start
+  config/                PORT, MONGODB_URI and JWT_SECRET from .env
+  routes/                /user, /products, /cart
+  controllers/           request handlers, one file per route group
+  services/              business logic + initial product seeding
+  models/                User, Product, Cart, Order schemas
+  middlewares/           JWT check, 404 fallback, error handler
+  utils/                 response envelope, AppError, service-response helper
+http-requests/           .http files for every endpoint (VS Code REST Client)
 ```
 
-## Getting Started
+## Design notes
 
-### Prerequisites
+- Routes call controllers, controllers call services, services own the Mongoose models. Services return `{ statusCode, data }` and a shared `sendServiceResponse` turns that into JSON, so expected failures are return values instead of thrown exceptions.
+- Every response uses the same envelope: `{ success, message, data }`.
+- A cart belongs to a user and carries a `status` of `active` or `completed`. Only the active cart is used; one is created on first access.
+- Cart items store `unitPrice` at the time the item was added, and the order copies that price, so later product price changes do not change an existing cart or order.
+- Stock is checked when adding and updating items, and checked again at checkout. Checkout decrements stock per item and restores the previous values if saving a product or creating the order fails.
+- The JWT payload holds email, first name and last name. The auth middleware verifies the token and then loads the user by email, attaching the document to `req.user`.
+- On boot the server seeds three laptop products if the products collection is empty.
+- `AppError` plus a global error middleware handle unexpected failures; a `notFound` middleware answers unknown routes with 404.
 
-- Node.js 18+ and npm
-- Running MongoDB instance (local or remote)
+## Status
 
-### Installation & Development
+The flows above work end to end. Not built:
 
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Copy `.env.example` to `.env` and configure the environment variables:
-   - `PORT` — Server port (default: `3000`)
-   - `MONGODB_URI` — MongoDB connection string (default: `mongodb://localhost:27017/ecommerce`)
-   - `JWT_SECRET` — Secret key for signing JWTs
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
+- No product create/update/delete endpoints; the catalog is whatever the seed inserts.
+- No order listing or order history endpoint.
+- No request-body validation library; controllers read `req.body` fields directly.
+- Tokens have no expiry, and `JWT_SECRET` falls back to a hardcoded value when the env var is missing.
+- No automated tests.
 
-On startup, the server connects to MongoDB and seeds sample products if the collection is empty (`src/services/product.service.ts`).
+## Run it
 
-## API Endpoints
+Requires Node.js and a running MongoDB instance.
 
-- **Health Check**
-  - `GET /` — Service health check
-- **User**
-  - `POST /user/register` — Register a new user
-  - `POST /user/login` — Authenticate user and receive a JWT
-- **Products**
-  - `GET /products` — List available products
-- **Cart** *(requires `Authorization: Bearer <token>`)*
-  - `GET /cart` — Get the current user's active cart
-  - `POST /cart/items` — Add an item to the cart (`{ productId, quantity }`)
-  - `PUT /cart/items/:productId` — Update item quantity (`{ quantity }`)
-  - `DELETE /cart/items/:productId` — Remove an item from the cart
-  - `DELETE /cart` — Clear the active cart
-  - `POST /cart/checkout` — Checkout the active cart and create an order
+```bash
+npm install
+cp .env.example .env     # then set the values
+npm run dev              # nodemon + ts-node, watches src/
+```
 
-Example requests are available in the `http-requests/` directory for use with the VS Code REST Client extension.
+`.env`:
+
+```env
+PORT=3000
+MONGODB_URI=mongodb://localhost:27017/ecommerce
+JWT_SECRET=replace-with-a-strong-secret
+```
+
+The server prints `Server is running on http://localhost:3000` once Mongo connects.
+
+## Endpoints
+
+| Method | Path | Auth | What it does |
+| --- | --- | --- | --- |
+| GET | `/` | no | health check |
+| POST | `/user/register` | no | create a user, returns a JWT |
+| POST | `/user/login` | no | returns a JWT |
+| GET | `/products` | no | list products |
+| GET | `/cart` | bearer | active cart (empty cart if none yet) |
+| POST | `/cart/items` | bearer | add `{ productId, quantity }` |
+| PUT | `/cart/items/:productId` | bearer | set `{ quantity }` |
+| DELETE | `/cart/items/:productId` | bearer | remove an item |
+| DELETE | `/cart` | bearer | empty the cart |
+| POST | `/cart/checkout` | bearer | `{ address }`, creates the order and decrements stock |
+
+Example calls for all of these are in `http-requests/`.
