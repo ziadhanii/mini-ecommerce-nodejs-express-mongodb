@@ -4,10 +4,10 @@ A small store backend in TypeScript: user registration and login with JWT, a see
 
 ## Live demo
 
-- **https://mini-ecommerce-nodejs-express-mongo.vercel.app**
+- **https://mini-ecommerce-nodejs-express-mongo.vercel.app** - `/` returns a JSON index of the endpoints
 - [`GET /products`](https://mini-ecommerce-nodejs-express-mongo.vercel.app/products), `POST /user/register`, `POST /user/login`
 
-Runs on Vercel's free Hobby plan as a serverless function (`api/index.ts` starts the app once and hands requests to it, `vercel.json` routes every path there), with data in a free MongoDB Atlas M0 cluster. `src/index.ts` only calls `app.listen` outside Vercel. Note: the root `/` route returns 500 on this deployment while every real endpoint answers, so use `/products` as the health check.
+Runs on Vercel's free Hobby plan as a serverless function (`api/index.ts` starts the app once and hands requests to it, `vercel.json` routes every path there), with data in a free MongoDB Atlas M0 cluster. `src/index.ts` only calls `app.listen` outside Vercel.
 
 
 ## Stack
