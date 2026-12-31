@@ -18,7 +18,9 @@ app.use('/products', productRoute);
 app.use('/cart', cartRoute);
 
 app.get('/', (req, res) => {
-  return sendSuccess(res, 200, 'Service is running');
+  return sendSuccess(res, 200, 'Service is running', {
+    endpoints: ['/products', '/user/register', '/user/login', '/cart'],
+  });
 });
 
 app.use(notFound);
@@ -42,6 +44,7 @@ const startServer = async () => {
   }
 };
 
+export default app;
 export { app, startServer };
 
 if (!process.env.VERCEL) {
