@@ -31,13 +31,19 @@ const startServer = async () => {
 
     await seedInitialProducts();
 
-    app.listen(PORT, () => {
-      console.log(`Server is running on http://localhost:${PORT}`);
-    });
+    if (!process.env.VERCEL) {
+      app.listen(PORT, () => {
+        console.log(`Server is running on http://localhost:${PORT}`);
+      });
+    }
   } catch (err) {
     console.error('Failed to start server', err);
     process.exit(1);
   }
 };
 
-startServer();
+export { app, startServer };
+
+if (!process.env.VERCEL) {
+  startServer();
+}
