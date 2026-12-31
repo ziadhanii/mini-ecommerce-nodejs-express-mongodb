@@ -2,6 +2,14 @@
 
 A small store backend in TypeScript: user registration and login with JWT, a seeded product list, and one cart per user whose checkout creates an order and takes the stock out of the products.
 
+## Live demo
+
+- **https://mini-ecommerce-nodejs-express-mongo.vercel.app**
+- [`GET /products`](https://mini-ecommerce-nodejs-express-mongo.vercel.app/products), `POST /user/register`, `POST /user/login`
+
+Runs on Vercel's free Hobby plan as a serverless function (`api/index.ts` starts the app once and hands requests to it, `vercel.json` routes every path there), with data in a free MongoDB Atlas M0 cluster. `src/index.ts` only calls `app.listen` outside Vercel. Note: the root `/` route returns 500 on this deployment while every real endpoint answers, so use `/products` as the health check.
+
+
 ## Stack
 
 - Node.js + TypeScript (run through `ts-node` / `nodemon`)
