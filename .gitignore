@@ -42,3 +42,5 @@ temp/
 # yarn
 yarn-error.log
 yarn-debug.log
+.vercel
+.env*

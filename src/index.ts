@@ -19,10 +19,11 @@ app.use('/user', userRoute);
 app.use('/products', productRoute);
 app.use('/cart', cartRoute);
 
+// The live link opens on the API surface: Swagger UI at /docs, root redirects there.
+app.use('/docs', swaggerUi.serve, swaggerUi.setup(openApiDocument as any));
+
 app.get('/', (req, res) => {
-  return sendSuccess(res, 200, 'Service is running', {
-    endpoints: ['/products', '/user/register', '/user/login', '/cart'],
-  });
+  res.redirect('/docs');
 });
 
 app.use(notFound);
